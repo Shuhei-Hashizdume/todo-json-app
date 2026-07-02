@@ -83,7 +83,31 @@ while True:
             break        
 
     elif menu_number == 4:
-        print(4)
+        if len(todo_lists) == 0:
+            print("タスクが追加されていません。")
+            continue
+        while True:
+            show_todo_lists(todo_lists)
+            input_done_todo = input("完了したタスクをインデックス番号を確認して、入力して下さい。(終了:e)")
+            if input_done_todo == "e":
+                break
+            try:
+                done_todo_number = int(input_done_todo)
+            except ValueError:
+                print("数字を入力して下さい。")
+                continue
+            if not 1 <= done_todo_number <= len(todo_lists):
+                print("該当するインデックス番号がありません。")
+                continue
+            todo =  todo_lists[done_todo_number -1]
+            if todo.is_completed:
+                print("そのタスクはすでに完了しています。")
+                continue
+            todo.complete()
+            print(f"{todo.name}は完了されました")
+            break
+
+
     elif menu_number == 5:
         print(5)
     else:
