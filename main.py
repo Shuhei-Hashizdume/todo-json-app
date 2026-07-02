@@ -131,10 +131,10 @@ while True:
             todo.complete()
             print(f"{todo.name}は完了されました")
             break
-
-
     elif menu_number == 5:
         save_todos(todo_lists)
         print("保存しました。")
     else:
+        save_todos(todo_lists)
+        print("保存して終了します。")
         break                    
