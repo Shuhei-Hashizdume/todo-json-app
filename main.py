@@ -1,4 +1,5 @@
 from todo import Todo
+import json
 def print_menu():
     print("""
 =========================
@@ -24,6 +25,16 @@ ToDoリスト
             print(f"{number}:[ ☑️ ] {todo.name}")
         else:
             print(f"{number}:[    ] {todo.name}") 
+
+def save_todos(todo_lists):
+    data = []
+    for todo in todo_lists:
+        data.append({
+            "name":todo.name ,
+            "is_completed":todo.is_completed})
+    with open("todo.json", "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=4)
+
 
 todo_lists = []
 
@@ -109,6 +120,7 @@ while True:
 
 
     elif menu_number == 5:
-        print(5)
+        save_todos(todo_lists)
+        print("保存しました。")
     else:
         break                    
