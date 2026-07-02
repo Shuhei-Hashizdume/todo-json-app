@@ -1,0 +1,14 @@
+[
+    {
+        "name": "筋トレ",
+        "is_completed": false
+    },
+    {
+        "name": "ランニング",
+        "is_completed": false
+    },
+    {
+        "name": "掃除",
+        "is_completed": false
+    }
+]

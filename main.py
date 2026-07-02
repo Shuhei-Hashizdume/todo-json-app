@@ -35,8 +35,22 @@ def save_todos(todo_lists):
     with open("todo.json", "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=4)
 
+def load_todos():
+    try:
+        with open("todo.json","r", encoding="utf-8") as file:
+            data = json.load(file)
+        todo_lists = []
+        for item in data:
+            todo = Todo(item["name"]) 
+            if item["is_completed"]:
+                todo.complete()
+            todo_lists.append(todo)
+        return todo_lists 
+    except FileNotFoundError:
+        return []             
 
-todo_lists = []
+
+todo_lists = load_todos()
 
 while True:
     try:
