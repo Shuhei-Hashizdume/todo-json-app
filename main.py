@@ -13,6 +13,18 @@ ToDoアプリ
 =========================    
 """)
 
+def show_todo_lists(todo_lists):
+    print("""
+=========================
+ToDoリスト
+=========================    
+""")
+    for number , todo in enumerate(todo_lists,start=1):
+        if todo.is_completed :
+            print(f"{number}:[ ☑️ ] {todo.name}")
+        else:
+            print(f"{number}:[    ] {todo.name}") 
+
 todo_lists = []
 
 while True:
@@ -27,7 +39,12 @@ while True:
         continue
 
     if menu_number == 1:
-        print(1)
+        if len(todo_lists) == 0:
+            print("タスクが追加されていません。")
+            continue
+        show_todo_lists(todo_lists)
+         
+
     elif menu_number == 2:
         while True:
             input_todo = input("タスクを入力してください(終了:e):")
