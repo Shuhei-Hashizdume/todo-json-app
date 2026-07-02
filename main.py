@@ -1,0 +1,55 @@
+from todo import Todo
+def print_menu():
+    print("""
+=========================
+ToDoアプリ
+=========================
+1. 一覧表示
+2. 追加
+3. 削除
+4. 完了
+5. 保存
+6. 終了
+=========================    
+""")
+
+todo_lists = []
+
+while True:
+    try:
+        print_menu()
+        menu_number = int(input("メニューより数字を入力して下さい。:"))
+    except ValueError:
+        print("数字を入力して下さい。")
+        continue
+    if not 1 <= menu_number <= 6:
+        print("メニューより1~6の数字を入力して下さい。:")
+        continue
+
+    if menu_number == 1:
+        print(1)
+    elif menu_number == 2:
+        while True:
+            input_todo = input("タスクを入力してください(終了:e):")
+            if input_todo == "e":
+                break
+            if input_todo == "":
+                print("タスクを入力してください。")
+                continue
+            if input_todo.isdigit():
+                print("タスクは文字で入力して下さい。")
+                continue
+            todo = Todo(input_todo)
+            todo_lists.append(todo)
+            print(f"{todo.name}は追加されました。")
+
+
+
+    elif menu_number == 3:
+        print(3)
+    elif menu_number == 4:
+        print(4)
+    elif menu_number == 5:
+        print(5)
+    else:
+        break                    
