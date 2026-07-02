@@ -60,10 +60,28 @@ while True:
             todo_lists.append(todo)
             print(f"{todo.name}は追加されました。")
 
-
-
     elif menu_number == 3:
-        print(3)
+        if len(todo_lists) == 0:
+            print("タスクが追加されていません。")
+            continue
+        while True:
+            show_todo_lists(todo_lists)
+            delete_input_todo = input("削除するタスクをインデックス番号を確認して、入力して下さい。(終了:e)")
+            if delete_input_todo == "e":
+                break
+            try:
+                delete_todo_number = int(delete_input_todo)
+            except ValueError:
+                print("数字を入力して下さい。")
+                continue
+            if not 1 <= delete_todo_number <= len(todo_lists):
+                print("該当するインデックス番号がありません。")
+                continue
+            todo = todo_lists[delete_todo_number -1] 
+            del todo_lists[delete_todo_number -1]
+            print(f"{todo.name}は削除されました。")
+            break        
+
     elif menu_number == 4:
         print(4)
     elif menu_number == 5:
